@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 
 namespace SupportTicketingSystem.Models
 {
@@ -15,7 +16,9 @@ namespace SupportTicketingSystem.Models
         public DateTime CreatedAt { get; set; }
 
         public ICollection<Ticket> CreatedTickets { get; set; }
+
         public ICollection<Ticket> AssignedTickets { get; set; }
+
         public ICollection<TicketComment> Comments { get; set; }
     }
 }

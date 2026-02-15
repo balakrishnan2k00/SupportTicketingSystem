@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using SupportTicketingSystem.Data;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,10 +13,27 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.AddCors(options=>
+{
+    options.AddPolicy("AllowReactApp", policyBuilder => 
+    {
+    policyBuilder.WithOrigins("http://localhost:3000","https://localhost:3000","http://10.3.117.105:3000")
+    //policyBuilder.AllowAnyOrigin()
+    .AllowAnyHeader()
+    .AllowAnyMethod();
+    });
+});
+//imp - balaruna
+builder.Services.AddControllers()
+    .AddJsonOptions( x =>
+        x.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles);
 // Register controllers to enable attribute routing for APIs
 builder.Services.AddControllers();
 
 var app = builder.Build();
+
+app.UseCors("AllowReactApp");
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -24,7 +42,11 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+
+
 app.UseHttpsRedirection();
+
+app.UseAuthorization();
 
 // Map controller routes alongside your existing weather forecast endpoint
 app.MapControllers();

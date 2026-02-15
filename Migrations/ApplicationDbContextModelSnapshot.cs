@@ -59,6 +59,19 @@ namespace SupportTicketingSystem.Migrations
                     b.HasIndex("CreatedByUserId");
 
                     b.ToTable("cst_ticket");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("411c1cd0-2b3e-4ca3-b80a-8f4b683a43b4"),
+                            AssignedToUserId = new Guid("afebbb4b-7f34-49e6-8e67-ce84cf8ad50a"),
+                            CreatedAt = new DateTime(2026, 2, 15, 10, 46, 17, 211, DateTimeKind.Utc).AddTicks(1568),
+                            CreatedByUserId = new Guid("29925bfe-256f-4152-801e-4e5157f76247"),
+                            Description = "Issue with logging in",
+                            Status = "Open",
+                            Title = "Sample Ticket 1",
+                            UpdatedAt = new DateTime(2026, 2, 15, 10, 46, 17, 211, DateTimeKind.Utc).AddTicks(1568)
+                        });
                 });
 
             modelBuilder.Entity("SupportTicketingSystem.Models.TicketComment", b =>
@@ -87,6 +100,16 @@ namespace SupportTicketingSystem.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("cst_ticketcomment");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("442f0c84-c264-41ce-94c5-6fc9819a008b"),
+                            CommentText = "We are looking into this issue.",
+                            CreatedAt = new DateTime(2026, 2, 15, 10, 46, 17, 211, DateTimeKind.Utc).AddTicks(1595),
+                            TicketId = new Guid("411c1cd0-2b3e-4ca3-b80a-8f4b683a43b4"),
+                            UserId = new Guid("afebbb4b-7f34-49e6-8e67-ce84cf8ad50a")
+                        });
                 });
 
             modelBuilder.Entity("SupportTicketingSystem.Models.User", b =>
@@ -117,6 +140,26 @@ namespace SupportTicketingSystem.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("cst_user");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("29925bfe-256f-4152-801e-4e5157f76247"),
+                            CreatedAt = new DateTime(2026, 2, 15, 10, 46, 17, 211, DateTimeKind.Utc).AddTicks(1383),
+                            Email = "john@example.com",
+                            PasswordHash = "hashedpassword",
+                            Role = "Customer",
+                            UserName = "johndoe"
+                        },
+                        new
+                        {
+                            Id = new Guid("afebbb4b-7f34-49e6-8e67-ce84cf8ad50a"),
+                            CreatedAt = new DateTime(2026, 2, 15, 10, 46, 17, 211, DateTimeKind.Utc).AddTicks(1389),
+                            Email = "agent1@example.com",
+                            PasswordHash = "hashedpassword",
+                            Role = "Agent",
+                            UserName = "agent1"
+                        });
                 });
 
             modelBuilder.Entity("SupportTicketingSystem.Models.Ticket", b =>
